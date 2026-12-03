@@ -296,6 +296,47 @@ export const openSourceTable: OpenSourceRow[] = [
   },
 ]
 export const experience = [{gutter:"2025–26",role:"Co-Founder & Lead Engineer",org:"Root10X",href:"https://root10x.in",dates:"May 2025 – Aug 2026",meta:"root10x.in · Hyderabad",bullets:["Built and deployed SaaS products & multi-tenant backend services.","Established end-to-end AI automations in businesses.","Scoped requirements directly with hospitality founders and shipped production-grade direct-booking websites and AI voice/receptionist workflows end-to-end."]}] as const
-export const training = [{gutter:"2022–26",title:"B.Tech, Electronics & Communication Engineering",org:"CMR Engineering College, Hyderabad",meta:"CGPA 8.75 / 10 · Coursework in Java, Python, DBMS, Computer Networks"},{gutter:"2024",title:"Advanced C++ Training",org:"IIT Bombay",meta:"October 2024"},{gutter:"2025",title:"Indian CP Summer Camp",org:"Algozenith",meta:"Top 50 among 1,000+ competitive programmers · 350+ problems solved · Codeforces max 1380",href:site.codeforces}] as const
+export type TrainingCard = {
+  kind: string
+  title: string
+  subtitle: string
+  start: string
+  end: string
+  highlight: string
+  image: string
+  imageVariant: "logo" | "portrait-tight" | "portrait"
+}
+export const training: TrainingCard[] = [
+  {
+    kind: "Degree",
+    title: "B.Tech in Electronics & Communication Engineering",
+    subtitle: "CMR Engineering College, Hyderabad",
+    start: "2022",
+    end: "2026",
+    highlight: "8.3 CGPA",
+    image: "/images/cmr.webp",
+    imageVariant: "logo",
+  },
+  {
+    kind: "Coursework",
+    title: "DSA & CP with CS by Algozenith",
+    subtitle: "Mentor: Vivek Gupta (ICPC World Finalist, Ex-Google)",
+    start: "2025",
+    end: "2026",
+    highlight: "Top 50/1000 across consecutive exams",
+    image: "/images/vivek.webp",
+    imageVariant: "portrait-tight",
+  },
+  {
+    kind: "Coursework",
+    title: "Web Dev + DevOps by 100xDevs",
+    subtitle: "Mentor: Harkirat Singh (India's top dev tutor)",
+    start: "2025",
+    end: "2026",
+    highlight: "Top 100/1500 across consecutive hackathons",
+    image: "/images/harkirat.webp",
+    imageVariant: "portrait",
+  },
+]
 export const capabilities = [{label:"Systems",core:["C","C++","Go","Linux/UNIX internals","POSIX sockets","epoll","pthreads","signals & process groups","lock ordering"],also:["ASan","Valgrind","perf","Go race detector"]},{label:"Backend",core:["Go","Node.js","Python","FastAPI","TypeScript","REST","WebSockets","RabbitMQ","worker pools"],also:["Django REST Framework","Java","Spring Boot (foundational)"]},{label:"Data",core:["PostgreSQL","Redis","ACID ledgers & row locking","Prisma","Drizzle"],also:["Kafka","MongoDB","MySQL","SQLite","Apache Spark (exposure)"]},{label:"Infrastructure",core:["Docker","Terraform","AWS ECS","Aurora","VPC","k6"],also:["Kubernetes","Jenkins","EC2","Lambda","CloudWatch","Grafana","GCP (foundational)"]},{label:"Frontend",core:["TypeScript","React","Next.js","React Native"],also:["Expo/EAS","TanStack Query","Zustand","Redux","NativeWind","Lighthouse"]},{label:"Applied AI",core:["LLM output validation","RAG","embeddings & hybrid retrieval","Pydantic AI"],also:["Gemini Live","multi-agent orchestration","Claude Code","Cursor","GitHub Copilot","Codex"]}] as const
 export const notes = [{id:"epoll-ab-ba",date:"2026-12",title:"Anatomy of an AB-BA deadlock in epoll_ctl",blurb:"Finding the inverted lock order and what the fix has to preserve.",published:false},{id:"fail-closed-adoption",date:"2026-12",title:"Why tfjournal refuses to adopt ambiguous resources",blurb:"Cardinality == 1, and what to do when you can’t prove ownership.",published:false},{id:"untrusted-llm-sql",date:"2026-12",title:"Treating LLM output as untrusted input",blurb:"AST hashing and cost pre-flight before a generated query runs.",published:false}] as const
