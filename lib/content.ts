@@ -338,5 +338,12 @@ export const training: TrainingCard[] = [
     imageVariant: "portrait",
   },
 ]
-export const capabilities = [{label:"Systems",core:["C","C++","Go","Linux/UNIX internals","POSIX sockets","epoll","pthreads","signals & process groups","lock ordering"],also:["ASan","Valgrind","perf","Go race detector"]},{label:"Backend",core:["Go","Node.js","Python","FastAPI","TypeScript","REST","WebSockets","RabbitMQ","worker pools"],also:["Django REST Framework","Java","Spring Boot (foundational)"]},{label:"Data",core:["PostgreSQL","Redis","ACID ledgers & row locking","Prisma","Drizzle"],also:["Kafka","MongoDB","MySQL","SQLite","Apache Spark (exposure)"]},{label:"Infrastructure",core:["Docker","Terraform","AWS ECS","Aurora","VPC","k6"],also:["Kubernetes","Jenkins","EC2","Lambda","CloudWatch","Grafana","GCP (foundational)"]},{label:"Frontend",core:["TypeScript","React","Next.js","React Native"],also:["Expo/EAS","TanStack Query","Zustand","Redux","NativeWind","Lighthouse"]},{label:"Applied AI",core:["LLM output validation","RAG","embeddings & hybrid retrieval","Pydantic AI"],also:["Gemini Live","multi-agent orchestration","Claude Code","Cursor","GitHub Copilot","Codex"]}] as const
+export const capabilities = [
+  { label: "Systems", core: ["C", "C++", "Go", "Linux"], also: ["CMake", "Bash"] },
+  { label: "Backend", core: ["Go", "Python", "Node.js", "TypeScript", "FastAPI", "RabbitMQ"], also: ["Django", "Java", "Spring Boot"] },
+  { label: "Data", core: ["PostgreSQL", "Redis", "Prisma", "Drizzle"], also: ["Kafka", "MongoDB", "MySQL", "SQLite", "Apache Spark"] },
+  { label: "Infrastructure", core: ["AWS", "Docker", "Terraform", "Kubernetes"], also: ["Jenkins", "CloudWatch", "Grafana", "GCP"] },
+  { label: "Frontend", core: ["TypeScript", "React", "Next.js", "React Native"], also: ["Expo", "TanStack Query", "Zustand", "Redux"] },
+  { label: "Applied AI", core: ["Pydantic AI", "Gemini Live"], also: ["Claude Code", "Cursor", "GitHub Copilot", "Codex"] },
+] as const
 export const notes = [{id:"epoll-ab-ba",date:"2026-12",title:"Anatomy of an AB-BA deadlock in epoll_ctl",blurb:"Finding the inverted lock order and what the fix has to preserve.",published:false},{id:"fail-closed-adoption",date:"2026-12",title:"Why tfjournal refuses to adopt ambiguous resources",blurb:"Cardinality == 1, and what to do when you can’t prove ownership.",published:false},{id:"untrusted-llm-sql",date:"2026-12",title:"Treating LLM output as untrusted input",blurb:"AST hashing and cost pre-flight before a generated query runs.",published:false}] as const
