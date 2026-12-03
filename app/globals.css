@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #050505;
+  --color-surface: #0A0A0A;
+  --color-surface-2: #111111;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-hover: rgb(255 255 255 / 0.18);
+  --color-line-strong: rgb(255 255 255 / 0.28);
+  --color-fg: #FAFAFA;
+  --color-fg-2: #A1A1A1;
+  --color-fg-3: #888888;
+  --color-fg-decor: #525252;
+  --color-accent: #10B981;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@layer base {
+  :root { color-scheme: dark; }
+  html { background: var(--color-canvas); -webkit-text-size-adjust: 100%; scroll-behavior: auto; scrollbar-gutter: stable; scroll-padding-top: 4.5rem; }
+  body { min-height: 100dvh; background: var(--color-canvas); color: var(--color-fg); font-family: var(--font-sans); font-size: 15px; line-height: 24px; letter-spacing: -0.006em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  ::selection { background: #FAFAFA; color: #050505; }
+  :focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  a { text-underline-offset: 3px; }
+}
+@utility t-ui { transition-property: opacity, border-color, background-color, transform; transition-duration: 150ms; transition-timing-function: var(--ease-ui); }
+@keyframes ui-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes ui-rise-in { from { opacity: 0; transform: translateY(-4px) } to { opacity: 1; transform: translateY(0) } }
+details[open] > .dd-panel { animation: ui-rise-in 200ms var(--ease-ui) both; }
+details[open] > summary .dd-icon { transform: rotate(45deg); }
+[cmdk-overlay] { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.6); animation: ui-fade-in 150ms both; }
+[cmdk-dialog] { animation: ui-fade-in 150ms both; }
+[cmdk-root] { animation: ui-rise-in 200ms var(--ease-ui) both; }
+[cmdk-item] { display: flex; height: 40px; cursor: pointer; align-items: center; justify-content: space-between; border-radius: 6px; padding-inline: 8px; color: var(--color-fg-2); font-size: 13px; }
+[cmdk-item][data-selected="true"] { background: var(--color-surface-2); color: var(--color-fg); }
+[cmdk-group-heading] { padding: 8px 8px 4px; font-family: var(--font-mono); font-size: 12px; color: var(--color-fg-3); }
+@media (max-width: 639px) { .hero-actions > a { min-height: 48px; } [cmdk-item] { height: 44px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }

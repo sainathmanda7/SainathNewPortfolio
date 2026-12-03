@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="mx-auto w-full max-w-3xl px-5 pt-16 font-mono text-sm text-fg-2 sm:px-6"><p>This page doesn’t exist. → <a className="text-fg hover:underline" href="/">Back to home</a></p></main>}

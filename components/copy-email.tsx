@@ -1,0 +1,7 @@
+"use client"
+import { useState } from "react"
+import { Check, Copy } from "lucide-react"
+import { dispatchToast } from "@/lib/toast"
+const email="sainathmanda777@gmail.com"
+export async function copyEmail() { try { if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(email); else throw new Error("Clipboard unavailable"); return true } catch { const area=document.createElement("textarea"); area.value=email; area.setAttribute("readonly",""); area.style.position="fixed"; area.style.opacity="0"; document.body.append(area); area.select(); const copied=document.execCommand("copy"); area.remove(); return copied } }
+export function CopyEmail() { const [copied,setCopied]=useState(false); async function handleClick(e:React.MouseEvent<HTMLAnchorElement>){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(await copyEmail()){setCopied(true);dispatchToast("Email copied to clipboard");window.setTimeout(()=>setCopied(false),1600)}else window.location.href=`mailto:${email}`} return <a href={`mailto:${email}`} onClick={handleClick} aria-label={`Copy email address ${email}`} className="inline-flex h-9 w-full items-center justify-between gap-2 rounded-md bg-fg px-3 font-mono text-[13px] font-medium text-canvas t-ui hover:bg-fg-2 sm:w-auto"><span>{email}</span>{copied?<Check size={14} strokeWidth={1.5} aria-hidden/>:<Copy size={14} strokeWidth={1.5} aria-hidden/>}</a> }

@@ -1,0 +1,4 @@
+"use client"
+import { useEffect, useState } from "react"
+import { Check } from "lucide-react"
+export function Toast() { const [message,setMessage]=useState(""); useEffect(()=>{let timer=0;const listener=(event:Event)=>{const detail=(event as CustomEvent<string>).detail;setMessage(detail);window.clearTimeout(timer);timer=window.setTimeout(()=>setMessage(""),1600)};window.addEventListener("toast",listener);return()=>{window.removeEventListener("toast",listener);window.clearTimeout(timer)}},[]);return <div role="status" aria-live="polite" aria-atomic="true" className={`pointer-events-none fixed inset-x-0 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-[60] mx-auto flex w-fit items-center gap-2 rounded-md border border-line-hover bg-surface-2 px-3 py-2 text-[13px] leading-5 text-fg t-ui ${message?"translate-y-0 opacity-100":"translate-y-1 opacity-0"}`}><Check size={14} strokeWidth={1.5} aria-hidden/>{message}</div> }
