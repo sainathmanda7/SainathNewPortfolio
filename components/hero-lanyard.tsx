@@ -22,6 +22,8 @@ export function HeroLanyard() {
       anchor={isDesktop ? "right" : "center"}
       strapLength={isDesktop ? 0.35 : 0.4}
       size={isDesktop ? 0.56 : 0.62}
+      breeze={0.85}
+      damping={0.35}
     />
   )
 }

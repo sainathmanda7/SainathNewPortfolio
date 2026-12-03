@@ -3,16 +3,18 @@
 import { Command } from "cmdk"
 import { Search } from "lucide-react"
 import { copyEmail } from "@/components/copy-email"
-import { site, systems, upstream, notes } from "@/lib/content"
+import { coreProjects, flagshipProjects, notes, site, upstream } from "@/lib/content"
 import { dispatchToast } from "@/lib/toast"
 
 const navigation = [["Work", "work"], ["Experience", "experience"], ["Stack", "stack"]] as const
 const projectSearch: Record<string, string> = {
-  tfjournal: "terraform recovery drift go",
-  pebble: "fintech rabbitmq ledger",
-  "heal-cli": "crash mcts gopls",
-  "schema-healer": "sql llm ast",
-  hotelease: "booking react-native prisma",
+  "schema-healer": "sql llm ast pydantic-ai postgresql",
+  "pulse-gateway": "go redis sse streaming gateway",
+  traceguard: "pii redaction opentelemetry fastapi",
+  forgeflow: "go postgresql rabbitmq workflow dag",
+  pebble: "fintech rabbitmq ledger go",
+  opsinux: "terraform localstack drift sigkill devops",
+  "rubiks-solver": "c++ wasm bfs dfs dsa cube",
   "linux-epoll": "kernel deadlock lkml lock",
   opentelemetry: "otel cncf allocations",
   meshery: "cncf mui z-index",
@@ -21,7 +23,12 @@ const projectSearch: Record<string, string> = {
 
 export function CommandPalette({ onClose }: { onClose: () => void }) {
   const hasWriting = notes.some((note) => note.published) || process.env.NODE_ENV !== "production"
-  const projects = [...systems, ...upstream]
+  const projects = [
+    ...flagshipProjects.map((p) => ({ id: p.id, name: p.name })),
+    ...coreProjects.map((p) => ({ id: p.id, name: p.name })),
+    { id: "open-source", name: "Open Source Contributions (OTel Go, Meshery, HPX)" },
+    ...upstream.filter((u) => u.id === "linux-epoll").map((p) => ({ id: p.id, name: p.name })),
+  ]
 
   function navigate(id: string) {
     location.hash = id
