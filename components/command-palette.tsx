@@ -9,9 +9,9 @@ import { dispatchToast } from "@/lib/toast"
 const navigation = [["Work", "work"], ["Experience", "experience"], ["Stack", "stack"]] as const
 const projectSearch: Record<string, string> = {
   "schema-healer": "sql llm ast pydantic-ai postgresql",
-  "pulse-gateway": "go redis sse streaming gateway",
-  traceguard: "pii redaction opentelemetry fastapi",
-  forgeflow: "go postgresql rabbitmq workflow dag",
+  "tripgraph-engine": "fastapi or-tools cp-sat itinerary optimization",
+  "heal-cli": "go pty gopls mcts linux userns",
+  mockfy: "react go websockets gemini live voice interview",
   pebble: "fintech rabbitmq ledger go",
   opsinux: "terraform localstack drift sigkill devops",
   "rubiks-solver": "c++ wasm bfs dfs dsa cube",

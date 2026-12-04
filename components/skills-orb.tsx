@@ -73,12 +73,6 @@ export function SkillsSectionContent() {
           onKeyPress={handlePress}
           aria-label="Interactive 3D skills keycap orb. Drag to spin, click a cap, or focus and type to press matching skills."
         />
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-fg-3">
-          <span>Drag to spin · Click or type a key</span>
-          <span className="text-fg-2">
-            {selected ? selected.detail : `${SKILL_KEYS.length} skills`}
-          </span>
-        </div>
       </div>
 
       <div>
@@ -116,9 +110,6 @@ export function SkillsSectionContent() {
             )
           })}
         </dl>
-        <p className="mt-5 font-mono text-xs leading-4 text-fg-3">
-          Brighter: daily drivers. Dimmer: used, with less depth.
-        </p>
       </div>
     </div>
   )

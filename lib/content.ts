@@ -33,8 +33,10 @@ export type CoreProject = {
   seeded: string
   links: ProofLink[]
 }
-export const site = { name: "Sainath Manda", role: "Backend & Systems Engineer", location: "Hyderabad, IN", tz: "Asia/Kolkata", tzLabel: "IST", email: "sainathmanda777@gmail.com", url: "https://sainath.root10x.in", github: "https://github.com/sainathmanda7", linkedin: "https://linkedin.com/in/sainath-manda", codeforces: "https://codeforces.com/profile/sainathcodes", resume: "/Sainath_Manda_Resume.pdf", available: true } as const
-export const hero = { eyebrow: "BACKEND & AI SYSTEMS ENGINEER · HYDERABAD, IN", h1: "Backend systems, low-latency APIs, and AI pipelines built to survive production.", bio: ["I’m Sainath Manda, a software engineer working primarily in Go, Python, and TypeScript. I design multi-tenant backends, low-latency streaming services, and fault-tolerant AI workflows—focusing on reliability, guardrails, and clean architecture over fragile prototypes.", "Merged open-source contributions to [OpenTelemetry Go](https://github.com/open-telemetry/opentelemetry-go-contrib), [Meshery](https://github.com/meshery/meshery), and [HPX](https://github.com/STEllAR-GROUP/hpx), alongside shipping production web and AI automation systems for real businesses."] }
+export const site = { name: "Sainath Manda", role: "Backend & Systems Engineer", location: "India", tz: "Asia/Kolkata", tzLabel: "IST", email: "sainathmanda777@gmail.com", url: "https://sainath.root10x.in", github: "https://github.com/sainathmanda7", linkedin: "https://linkedin.com/in/sainath-manda", codeforces: "https://codeforces.com/profile/sainathcodes", resume: "/images/SainathMResume.pdf", available: true } as const
+export const hero = { eyebrow: "BACKEND & AI SYSTEMS ENGINEER · INDIA", 
+h1: "Turning complex backend and AI architectures into resilient production software", 
+bio: ["I’m Sainath Manda, a software engineer working primarily in Go, Python, and TypeScript. I design multi-tenant backends, low-latency streaming services, and fault-tolerant AI workflows focusing on reliability, guardrails, and clean architecture over fragile prototypes.", "Merged open-source contributions to [OpenTelemetry Go](https://github.com/open-telemetry/opentelemetry-go-contrib), [Meshery](https://github.com/meshery/meshery), and [HPX](https://github.com/STEllAR-GROUP/hpx), alongside shipping production web and AI automation systems for real businesses."] }
 export const flagshipProjects: FlagshipProject[] = [
   {
     id: "schema-healer",
@@ -80,114 +82,119 @@ export const flagshipProjects: FlagshipProject[] = [
     },
   },
   {
-    id: "pulse-gateway",
+    id: "tripgraph-engine",
     index: "02",
-    name: "PULSE GATEWAY",
-    category: "AI + STREAMING",
+    name: "TRIPGRAPH ENGINE",
+    category: "AI + OPTIMIZATION",
     statusLabel: "Live",
     statusTone: "live",
-    ciBadge: "CI: 36/36 Passed",
-    summary: "Low-latency multi-provider LLM streaming proxy with token-bucket rate limits, semantic cache hits, and automatic provider failover.",
+    ciBadge: "CI: 78/78 Passed",
+    summary: "Neuro-symbolic itinerary verification and incremental replanning engine combining mathematical constraint optimization, three-valued logic, and isolated solver execution to repair multi-city travel schedules without modifying untouched itinerary components.",
     rows: [
-      { label: "Stack", value: "Go · Redis · PostgreSQL · Server-Sent Events" },
-      { label: "CI Verified", value: "Concurrency race checks + upstream 429/503 failover suite" },
-      { label: "Seeded Data", value: "500 synthetic chat completions + simulated rate-limit bursts" },
-      { label: "Best Practices", value: "Sub-12ms proxy overhead; zero dropped SSE chunks on upstream swap" },
+      { label: "Stack", value: "Python · FastAPI · OR-Tools CP-SAT · Pydantic v2 · SQLite · SSE" },
+      { label: "CI Verified", value: "78 automated tests · 88% statement coverage · DST and timezone checks · concurrency and commit-fencing tests · solver isolation" },
+      { label: "Seeded Data", value: "5-day Tokyo → Kyoto itinerary · 2 hotels · 1 Shinkansen leg · 6 activities · seeded venue and closure evidence" },
+      { label: "Best Practices", value: "0.0% unintended blast radius outside dirty scope · 13.7ms local p50 edit latency · 5.36× speedup over full-trip replanning at 40 activities" },
     ],
     links: [
-      { label: "Live Demo", href: "#pulse-gateway" },
-      { label: "Seeded Fixtures", href: "#pulse-gateway" },
-      { label: "CI Run", href: "#pulse-gateway" },
-      { label: "Core Code", href: "#pulse-gateway" },
+      { label: "Demo", href: "https://tripgraph-engine.onrender.com/docs" },
+      { label: "Seeded Fixtures", href: "https://github.com/sainathmanda7/tripgraph-engine/tree/main/examples" },
+      { label: "CI Run", href: "https://github.com/sainathmanda7/tripgraph-engine/actions/runs/47047416394" },
+      { label: "Core Code", href: "https://github.com/sainathmanda7/tripgraph-engine/tree/main/src" },
     ],
     spec: {
-      command: "go test -race ./... -run TestFailoverStream",
-      sampleInput: `POST /v1/chat/completions (stream=true)
-{ "model": "fast-tier", "tenant_id": "t_014", "prompt": "Summarize SLA" }`,
-      verifiedOutput: `event: chunk   | provider=primary   status=503 -> circuit_open
-event: chunk   | provider=fallback  ttft_ms=118 tokens=42
-event: done    | cached=false       budget_remaining=958`,
-      diagramNodes: ["Client SSE", "Token Bucket (Redis)", "Health Router", "Primary / Fallback LLM", "Async Usage Ledger"],
-      tradeoffs: [
-        "Buffers only the first token boundary before committing a stream so provider failover stays invisible without hurting TTFT.",
-        "Uses eventual-consistency Redis LUA scripts for tenant quotas instead of synchronous Postgres row locks.",
-      ],
-      bottleneck: "At 10x fanout, single-instance SSE goroutine buffers saturate NIC egress; horizontal sharding behind consistent-hash tenant routing removes the cap.",
-    },
-  },
-  {
-    id: "traceguard",
-    index: "03",
-    name: "TRACEGUARD",
-    category: "AI + OBSERVABILITY",
-    statusLabel: "Live",
-    statusTone: "live",
-    ciBadge: "CI: 29/29 Passed",
-    summary: "Deterministic PII redaction and prompt-injection filter sitting in front of agent tool calls with full OpenTelemetry span provenance.",
-    rows: [
-      { label: "Stack", value: "TypeScript · Python · OpenTelemetry · FastAPI" },
-      { label: "CI Verified", value: "Redaction precision matrix + OTel span-export assertions" },
-      { label: "Seeded Data", value: "120 masked PII payloads + 40 jailbreak/exfiltration vectors" },
-      { label: "Best Practices", value: "Deterministic regex + NER pass before egress; zero raw PII in traces" },
-    ],
-    links: [
-      { label: "Live Demo", href: "#traceguard" },
-      { label: "Seeded Fixtures", href: "#traceguard" },
-      { label: "CI Run", href: "#traceguard" },
-      { label: "Core Code", href: "#traceguard" },
-    ],
-    spec: {
-      command: "pytest -q tests/test_redaction_matrix.py",
-      sampleInput: `{
-  "tool": "support_lookup",
-  "payload": "User email alice@acme.io SSN 123-45-6789"
+      command: "pytest -v --cov=src tests/",
+      sampleInput: `POST /v1/itinerary/replan
+{
+  "fixture": "tokyo_kyoto_5d",
+  "dirty_node": "act_tsukiji_lunch",
+  "event": "venue_closed_tuesday"
 }`,
       verifiedOutput: `{
-  "sanitized": "User email [EMAIL_1] SSN [SSN_1]",
-  "policy_action": "redacted_and_allowed",
-  "otel_trace_id": "4bf92f3577b34da6a3ce929d0e0e4736"
+  "status": "repaired_locally",
+  "untouched_nodes_modified": 0,
+  "p50_edit_latency_ms": 13.7,
+  "solver_state": "OPTIMAL"
 }`,
-      diagramNodes: ["Agent Tool Call", "Deterministic Scanner", "Policy Evaluator", "Span Redactor", "OTLP Collector"],
+      diagramNodes: ["Itinerary Graph", "Dirty-Scope Slice", "3-Valued Logic Check", "OR-Tools CP-SAT", "Fenced Commit"],
       tradeoffs: [
-        "Runs deterministic pattern + checksum validators synchronously and skips heavy LLM classifiers on the hot path to keep p99 under 8ms.",
-        "Stores reversible vault tokens only in ephemeral memory scoped to a single trace ID.",
+        "Restricts CP-SAT replanning to the minimal dirty subgraph so untouched legs and hotel bookings experience 0.0% unintended blast radius.",
+        "Runs solver execution in isolated contexts with commit fencing to prevent partial mutations under concurrent edit requests.",
       ],
-      bottleneck: "At 10x payload volume, regex backtracking on unstructured blobs spikes CPU; switching to RE2/Aho-Corasick pre-filters keeps scan time linear.",
+      bottleneck: "At 10x itinerary density (>400 coupled constraints), single-process CP-SAT search times out on cross-day windows; mitigated via per-day hierarchical decomposition.",
     },
   },
   {
-    id: "forgeflow",
-    index: "04",
-    name: "FORGEFLOW",
-    category: "AI + WORKFLOWS",
-    statusLabel: "Live",
+    id: "heal-cli",
+    index: "03",
+    name: "HEAL-CLI",
+    category: "AI + SYSTEMS",
+    statusLabel: "Published",
     statusTone: "live",
-    ciBadge: "CI: 31/31 Passed",
-    summary: "Idempotent multi-step AI workflow orchestrator with durable step checkpoints, dead-letter replay, and sandboxed tool execution.",
+    ciBadge: "Last CI: Passed",
+    summary: "AI-powered self-healing command-line execution proxy that intercepts runtime failures, extracts semantic code context through gopls, explores candidate patches using Monte Carlo Tree Search, and validates fixes inside isolated Linux namespaces before modifying source files.",
     rows: [
-      { label: "Stack", value: "Go · PostgreSQL · RabbitMQ · Docker" },
-      { label: "CI Verified", value: "Crash-recovery replay tests + idempotency key invariants" },
-      { label: "Seeded Data", value: "10-stage DAG fixtures + mid-flight worker kill scenarios" },
-      { label: "Best Practices", value: "Exactly-once side-effect guard; deterministic replay from step N" },
+      { label: "Stack", value: "Go · Linux · PTY · gopls · JSON-RPC · OpenAI-compatible LLM APIs · Linux User Namespaces" },
+      { label: "CI Verified", value: "Table-driven Go tests · go test ./... · go build ./... · GitHub Actions" },
+      { label: "Seeded Data", value: "Reproducible runtime failure examples · adversarial test payloads · sandboxed patch-validation scenarios" },
+      { label: "Best Practices", value: "Parallel MCTS candidate exploration · rootless sandboxing · SHA-256 crash-cycle detection · bounded execution with context timeouts · transparent PTY forwarding" },
     ],
     links: [
-      { label: "Live Demo", href: "#forgeflow" },
-      { label: "Seeded Fixtures", href: "#forgeflow" },
-      { label: "CI Run", href: "#forgeflow" },
-      { label: "Core Code", href: "#forgeflow" },
+      { label: "Demo", href: "https://github.com/sainathmanda7/heal-cli#demo" },
+      { label: "Seeded Fixtures", href: "https://github.com/sainathmanda7/heal-cli/tree/main/testdata" },
+      { label: "CI Run", href: "https://github.com/sainathmanda7/heal-cli/actions" },
+      { label: "Core Code", href: "https://github.com/sainathmanda7/heal-cli/tree/main" },
     ],
     spec: {
-      command: "go test ./engine/... -run TestCheckpointReplay",
-      sampleInput: `workflow_run: wf_8821
-step_3: generate_invoice -> worker killed (SIGKILL)`,
-      verifiedOutput: `resume_from: step_3 (steps 1..2 skipped via checkpoint hash)
-idempotency_key: wf_8821:step_3 -> 1 side-effect committed`,
-      diagramNodes: ["Trigger API", "DAG Scheduler", "Worker Pool", "PG Step Journal", "DLQ + Replay"],
+      command: "go test -v ./...",
+      sampleInput: `$ heal -- go run ./cmd/worker
+panic: nil pointer dereference in handler.go:42
+sha256_sig: 9c4e1b...`,
+      verifiedOutput: `gopls_context: resolved symbol *Config
+mcts_candidates: 6 evaluated in userns (/tmp/heal-8a1f)
+verified_patch: exit 0 -> applied to handler.go`,
+      diagramNodes: ["PTY Proxy", "SHA-256 Crash Hash", "gopls Context", "Parallel MCTS", "Linux userns Verify"],
       tradeoffs: [
-        "Persists every step input/output hash to Postgres before acknowledging RabbitMQ, trading raw throughput for crash-safe resumption.",
-        "Isolates untrusted tool steps in short-lived containers rather than in-process plugins.",
+        "Verifies every candidate patch inside a rootless Linux user namespace before touching working-tree files, trading repair latency for zero unverified writes.",
+        "Tracks SHA-256 crash signatures to break infinite self-healing loops deterministically.",
       ],
-      bottleneck: "At 10x DAG fanout, Postgres row contention on the workflow status table becomes hot; partitioning journals by run_id resolves lock waits.",
+      bottleneck: "At 10x patch branching, cold gopls workspace initialization dominates candidate turn time; mitigated by keeping a warm JSON-RPC language server session per repo.",
+    },
+  },
+  {
+    id: "mockfy",
+    index: "04",
+    name: "MOCKFY",
+    category: "AI + REAL-TIME VOICE",
+    statusLabel: "Public",
+    statusTone: "live",
+    ciBadge: "DEV BRANCH",
+    summary: "Real-time, voice-to-voice AI mock interview platform that analyzes candidate resumes and GitHub repositories, generates personalized interviewer context, and conducts interactive spoken technical interviews using Gemini Live API over persistent WebSocket connections.",
+    rows: [
+      { label: "Stack", value: "React 19 · TypeScript · Go · WebSockets · Gemini Live API · PostgreSQL (Neon) · Clerk · Web Audio API" },
+      { label: "CI Verified", value: "Go backend modules · TypeScript/Vite build tooling · Turbo monorepo scripts. No comprehensive passing project CI suite verified." },
+      { label: "Seeded Data", value: "Resume PDF input · GitHub repository context · Candidate interview profiles · User/AI transcript records · Structured evaluation output" },
+      { label: "Best Practices", value: "Persistent bidirectional WebSocket streaming · Go concurrent audio handling · PDF extraction · GitHub API integration · Structured Gemini JSON responses · Neon PostgreSQL persistence" },
+    ],
+    links: [
+      { label: "Demo", href: "https://github.com/sainathmanda7/Mockfy#demo" },
+      { label: "Backend", href: "https://github.com/sainathmanda7/Mockfy/tree/dev/apps/backend" },
+      { label: "Frontend", href: "https://github.com/sainathmanda7/Mockfy/tree/dev/apps/frontend" },
+      { label: "Core Code", href: "https://github.com/sainathmanda7/Mocfy" },
+    ],
+    spec: {
+      command: "turbo run build && go test ./apps/backend/...",
+      sampleInput: `WS /ws/interview (PCM16 16kHz audio + resume/github context)
+{ "candidate": "profile_42", "repo": "sainathmanda7/heal-cli" }`,
+      verifiedOutput: `gemini_live_stream: connected (bidirectional audio)
+transcript_persisted: neon_pg (session_id=iv_903)
+evaluation: { "architecture_depth": 9, "follow_ups": 4 }`,
+      diagramNodes: ["Web Audio API", "Go WS Gateway", "Resume + GitHub Ctx", "Gemini Live API", "Neon PostgreSQL"],
+      tradeoffs: [
+        "Streams raw PCM audio over persistent bidirectional WebSockets instead of turn-based REST uploads to keep spoken interviewer latency conversational.",
+        "Separates Go concurrent audio relay from structured JSON post-interview evaluation so transcript persistence never blocks live voice frames.",
+      ],
+      bottleneck: "At 10x concurrent voice rooms, per-connection Go goroutine audio buffers and upstream Gemini Live sockets scale linearly; resolved by stateless WS sharding with sticky session routing.",
     },
   },
 ]
@@ -295,7 +302,7 @@ export const openSourceTable: OpenSourceRow[] = [
     scope: "Simplified core C++ algorithm headers (`partition.hpp`, `reverse.hpp`, `swap_ranges.hpp`, `nth_element.hpp`) to use `std::ranges::iter_swap` directly and removed outdated build guards.",
   },
 ]
-export const experience = [{gutter:"2025–26",role:"Co-Founder & Lead Engineer",org:"Root10X",href:"https://root10x.in",dates:"May 2025 – Aug 2026",meta:"root10x.in · Hyderabad",bullets:["Built and deployed SaaS products & multi-tenant backend services.","Established end-to-end AI automations in businesses.","Scoped requirements directly with hospitality founders and shipped production-grade direct-booking websites and AI voice/receptionist workflows end-to-end."]}] as const
+export const experience = [{gutter:"2025–26",role:"Co-Founder & Lead Engineer",org:"Root10X",href:"https://root10x.in",dates:"May 2025 – Aug 2026",meta:"root10x.in · India",bullets:["Built and deployed SaaS products & multi-tenant backend services.","Established end-to-end AI automations in businesses.","Scoped requirements directly with hospitality founders and shipped production-grade direct-booking websites and AI voice/receptionist workflows end-to-end."]}] as const
 export type TrainingCard = {
   kind: string
   title: string
@@ -346,4 +353,45 @@ export const capabilities = [
   { label: "Frontend", core: ["TypeScript", "React", "Next.js", "React Native"], also: ["Expo", "TanStack Query", "Zustand", "Redux"] },
   { label: "Applied AI", core: ["Pydantic AI", "Gemini Live"], also: ["Claude Code", "Cursor", "GitHub Copilot", "Codex"] },
 ] as const
-export const notes = [{id:"epoll-ab-ba",date:"2026-12",title:"Anatomy of an AB-BA deadlock in epoll_ctl",blurb:"Finding the inverted lock order and what the fix has to preserve.",published:false},{id:"fail-closed-adoption",date:"2026-12",title:"Why tfjournal refuses to adopt ambiguous resources",blurb:"Cardinality == 1, and what to do when you can’t prove ownership.",published:false},{id:"untrusted-llm-sql",date:"2026-12",title:"Treating LLM output as untrusted input",blurb:"AST hashing and cost pre-flight before a generated query runs.",published:false}] as const
+export type NoteEntry = {
+  id: string
+  index: string
+  tag: string
+  date: string
+  title: string
+  blurb: string
+  href: string
+  published: boolean
+}
+export const notes: NoteEntry[] = [
+  {
+    id: "containers-future-vms",
+    index: "01",
+    tag: "VIRTUALIZATION",
+    date: "Medium",
+    title: "Can Containers be the future VM’s?",
+    blurb: "Exploring isolation boundaries, kernel sharing, and where containers compete with traditional virtual machines.",
+    href: "https://medium.com/@root10xsudo/can-containers-be-the-future-vms-b116f0c046d4?sharedUserId=root10xsudo",
+    published: true,
+  },
+  {
+    id: "containers-biggest-problem",
+    index: "02",
+    tag: "CONTAINERS",
+    date: "Medium",
+    title: "How Containers Solved One of Software Engineering’s Biggest Problems",
+    blurb: "Why environment parity, reproducible builds, and isolated packaging changed how software ships to production.",
+    href: "https://medium.com/@root10xsudo/how-containers-solved-one-of-software-engineerings-biggest-problems-19047502a9bc?sharedUserId=root10xsudo",
+    published: true,
+  },
+  {
+    id: "chasing-kernel-warning",
+    index: "03",
+    tag: "LINUX KERNEL",
+    date: "Medium",
+    title: "Chasing a Kernel Warning — My Linux Contribution",
+    blurb: "Tracing a real Linux kernel warning down to its root cause, writing the fix, and navigating upstream review.",
+    href: "https://medium.com/@root10xsudo/chasing-a-kernel-warning-my-linux-contribution-2126b48fefed?sharedUserId=root10xsudo",
+    published: true,
+  },
+]
